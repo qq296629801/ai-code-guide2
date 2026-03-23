@@ -1,16 +1,9 @@
 ---
 name: springboot-backend
-description: Spring Boot 后端开发技能，支持 JPA 和 IIDP 平台注解。在编写后端代码时，根据项目使用的技术栈选择正确的注解和写法。适用于 Spring Boot 项目开发、API 设计、数据库操作等场景。
+description: Spring Boot 后端开发技能，使用 JPA 注解规范。在编写后端代码时，遵循正确的注解和写法。适用于 Spring Boot 项目开发、API 设计、数据库操作等场景。
 ---
 
 # Spring Boot 后端开发规范
-
-## 技术栈识别
-
-在生成代码前，首先确认项目使用的技术框架：
-
-1. **JPA 项目**：使用 JPA/Hibernate 注解（`@Entity`、`@Table`、`@Column` 等）
-2. **IIDP 项目**：使用 IIDP 平台专用注解（`@TableEntity`、`@EntityProperty` 等）
 
 ## JPA 项目规范
 
@@ -213,81 +206,6 @@ public class UserVO {
 }
 ```
 
-## IIDP 项目规范
-
-> 注意：IIDP 是特定平台，使用平台专用注解和规范。以下为通用模板，具体请参考项目中的 IIDP 文档。
-
-### IIDP 实体类
-
-```java
-// IIDP 平台实体类示例（根据实际项目调整）
-@TableEntity(tableName = "t_user")
-public class UserEntity {
-    
-    @EntityProperty(name = "id", type = PropertyType.LONG, isPrimaryKey = true)
-    private Long id;
-    
-    @EntityProperty(name = "username", type = PropertyType.STRING, length = 50)
-    private String username;
-    
-    @EntityProperty(name = "email", type = PropertyType.STRING, length = 100)
-    private String email;
-    
-    @EntityProperty(name = "status", type = PropertyType.INTEGER)
-    private Integer status;
-    
-    // Getters and Setters
-}
-```
-
-### IIDP 服务类
-
-```java
-// IIDP 平台服务类示例
-@IidpService
-public class UserService {
-    
-    @Autowired
-    private IidpDao userDao;
-    
-    public UserEntity getById(Long id) {
-        return userDao.findById(UserEntity.class, id);
-    }
-    
-    @Transactional
-    public UserEntity create(UserDTO dto) {
-        UserEntity user = new UserEntity();
-        user.setUsername(dto.getUsername());
-        user.setEmail(dto.getEmail());
-        user.setStatus(1);
-        return userDao.save(user);
-    }
-}
-```
-
-### IIDP 控制器
-
-```java
-// IIDP 平台控制器示例
-@IidpController
-@RequestMapping("/user")
-public class UserController {
-    
-    @Autowired
-    private UserService userService;
-    
-    @IidpRequestMapping("/list")
-    public Result list(@IidpParam UserQuery query) {
-        return Result.success(userService.queryList(query));
-    }
-    
-    @IidpRequestMapping("/save")
-    public Result save(@IidpParam UserDTO dto) {
-        return Result.success(userService.save(dto));
-    }
-}
-```
-
 ## 通用规范
 
 ### 统一响应格式
@@ -373,8 +291,8 @@ server:
 
 生成代码后，请确认：
 
-- [ ] Entity 类是否使用正确的注解（JPA 用 `@Entity`，IIDP 用 `@TableEntity`）
-- [ ] Repository 是否继承正确的父类
+- [ ] Entity 类是否使用正确的 JPA 注解（`@Entity`、`@Table`、`@Column`）
+- [ ] Repository 是否继承 JpaRepository
 - [ ] Service 方法是否添加 `@Transactional` 注解
 - [ ] Controller 是否有合适的 REST 注解
 - [ ] DTO/VO 是否有参数校验注解

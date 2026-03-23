@@ -28,7 +28,7 @@
 
 ### 2. 后端框架规范 (springboot-backend)
 
-Spring Boot 后端开发规范，支持 JPA 和 IIDP 平台注解：
+Spring Boot 后端开发规范：
 - JPA 实体类定义
 - Repository 层规范
 - Service 层规范
@@ -37,21 +37,20 @@ Spring Boot 后端开发规范，支持 JPA 和 IIDP 平台注解：
 - 异常处理
 - 配置文件规范
 
-**触发场景**: 编写后端代码时，根据项目技术栈选择正确的注解和写法
+**触发场景**: 编写后端代码时，遵循正确的注解和写法
 
 **使用方式**: 参考 `skills/springboot-backend/SKILL.md`
 
 ### 3. 前端框架规范 (vue2-frontend)
 
-Vue 2 前端开发规范，支持标准 Vue2 和 IIDP 平台 JSON 写法：
+Vue 2 前端开发规范：
 - 组件定义规范
 - API 接口定义
 - 工具函数
 - Element UI 组件使用
-- IIDP 平台 JSON 配置
 - 命名规范
 
-**触发场景**: 编写前端代码时，根据项目技术栈选择正确的组件写法
+**触发场景**: 编写前端代码时，遵循正确的组件写法
 
 **使用方式**: 参考 `skills/vue2-frontend/SKILL.md`
 
@@ -74,11 +73,9 @@ Vue 2 前端开发规范，支持标准 Vue2 和 IIDP 平台 JSON 写法：
 1. **生成 Java 代码时**
    - 首先阅读 `java-coding-standards/SKILL.md` 了解编码规范
    - 然后阅读 `springboot-backend/SKILL.md` 了解框架使用
-   - 确认项目使用的是 JPA 还是 IIDP 注解
 
 2. **生成前端代码时**
    - 阅读 `vue2-frontend/SKILL.md` 了解组件规范
-   - 确认项目使用的是标准 Vue2 还是 IIDP 平台
 
 3. **编写需求文档时**
    - 阅读 `dev-requirements/SKILL.md` 选择合适的模板
@@ -112,12 +109,14 @@ ai-code-guide2/
 | 常量名 | 大写下划线 | `MAX_COUNT` |
 | 包名 | 全小写 | `com.company.project` |
 
-### Spring Boot 注解选择
+### Spring Boot 注解
 
-| 项目类型 | 实体注解 | Service 注解 | Controller 注解 |
-|----------|----------|--------------|-----------------|
-| JPA | `@Entity` | `@Service` | `@RestController` |
-| IIDP | `@TableEntity` | `@IidpService` | `@IidpController` |
+| 层级 | 注解 | 说明 |
+|------|------|------|
+| Entity | `@Entity` | 实体类 |
+| Repository | `@Repository` | 数据访问层 |
+| Service | `@Service` | 业务逻辑层 |
+| Controller | `@RestController` | 控制器层 |
 
 ### Vue2 组件规范
 
@@ -135,6 +134,6 @@ ai-code-guide2/
 
 ---
 
-**版本**: v1.0.0
+**版本**: v1.0.1
 **更新日期**: 2024-01-01
 **维护者**: 开发团队
